@@ -1,6 +1,21 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>FireGame</title>
-<meta name="claude:search" content="Game tembak-tembakan FPS 3D taktis berbahasa Indonesia melawan bot, dengan lobby, shop, lucky royale, senjata, dan event. Bisa dimainkan di HP atau komputer.">
+<meta name="description" content="FireGame: game FPS taktis 3D di browser. Lobby, toko, ranked, dan event.">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="assets/icon-512.png">
+<meta name="theme-color" content="#10161c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FireGame">
+<meta property="og:title" content="FireGame - FPS Taktis 3D">
+<meta property="og:description" content="FPS taktis 3D di browser. Main sekarang, tanpa install.">
+<meta property="og:image" content="https://GANTI-DOMAIN-KAMU.vercel.app/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FireGame - FPS Taktis 3D">
+<meta name="twitter:description" content="FPS taktis 3D di browser. Main sekarang, tanpa install.">
+<meta name="twitter:image" content="https://GANTI-DOMAIN-KAMU.vercel.app/assets/og-image.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Barlow:wght@400;600&display=swap">
 <style>
@@ -100,19 +115,14 @@ input:not([type=range]),textarea{font:inherit;font-size:16px;padding:11px;backgr
 </style>
 <div id="boot">
  <div class="bs" id="bdev">
-  <svg viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="Logo ClaudeAlz.Dev"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35e0d6"/><stop offset="1" stop-color="#6a5cff"/></linearGradient></defs>
-  <path d="M60 6 107 33v54L60 114 13 87V33z" fill="none" stroke="url(#dg)" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M32 82 52 36h10l22 46H71l-4-10H47l-4 10zM52 61h11l-6-14z" fill="url(#dg)"/><path d="M76 38h16l-13 19h13" fill="none" stroke="#fff" stroke-width="5"/></svg>
-  <h2>ClaudeAlz<b>.Dev</b></h2><p>mempersembahkan</p>
+  <img src="assets/icon-512.png" width="140" height="140" alt="FireGame logo">
+  <h1>FIRE<b>GAME</b></h1>
  </div>
  <div class="bs" id="bgame" hidden>
-  <svg viewBox="0 0 120 120" width="140" height="140" role="img" aria-label="Logo FireGame">
-  <circle cx="60" cy="60" r="44" fill="none" stroke="#eaf1f5" stroke-width="5"/><path d="M60 4v26M60 90v26M4 60h26M90 60h26" stroke="#eaf1f5" stroke-width="6"/>
-  <path d="M62 30c4 16 22 20 20 39-1 14-11 22-22 22S38 83 38 70c0-10 6-15 10-22 1 8 4 11 8 12-3-12 0-22 6-30z" fill="#ff7a1a"/><path d="M60 62c8 8 12 12 10 19-2 8-18 8-20 0-1-7 5-11 10-19z" fill="#ffd25a"/></svg>
+  <img src="assets/icon-512.png" width="140" height="140" alt="FireGame logo">
   <h1>FIRE<b>GAME</b></h1>
   <div id="bbar"><i></i></div><p id="btext">Memuat...</p>
   <button id="benter" hidden>SENTUH UNTUK MASUK</button>
-  <small>Dikembangkan oleh ClaudeAlz.Dev</small>
  </div>
 </div>
 <style>
@@ -126,6 +136,19 @@ input:not([type=range]),textarea{font:inherit;font-size:16px;padding:11px;backgr
 @keyframes lin{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 .lchoose{display:flex;flex-direction:column;gap:10px;margin:14px 0}
 .lchoose button{padding:14px;font-size:18px;letter-spacing:2px}
+#keybar{display:none;position:absolute;left:0;right:0;top:0;z-index:4;flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:4px 8px;background:linear-gradient(#070b0fe6,#070b0f00);pointer-events:none}
+#keybar span{display:inline-flex;align-items:center;gap:4px;font:600 11px 'Barlow',sans-serif;color:#d7e2ea;background:#0b1218cc;border:1px solid #2c3d4c;border-radius:3px;padding:2px 6px;white-space:nowrap}
+#keybar b{font:700 11px 'Chakra Petch',sans-serif;color:#180a00;background:#ff7a1a;border-radius:2px;padding:1px 5px;letter-spacing:.5px}
+@media (pointer:fine){
+ #keybar{display:flex}
+ #radar{top:46px!important}
+ #score{top:46px!important}
+ #feed{top:98px!important}
+}
+#rotate{position:fixed;inset:0;z-index:200;background:#10161c;color:#eaf1f5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font:700 22px 'Chakra Petch',sans-serif}
+#rotate i{font-size:64px;font-style:normal;display:inline-block;animation:rot 1.6s ease-in-out infinite}
+@keyframes rot{0%{transform:rotate(0)}50%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (max-width:900px){#rotate{display:flex}}
 #maint{position:fixed;inset:0;z-index:50;background:#070b0fee;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
 #maint .box{max-width:360px}
 #evbar{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--hot);color:#180a00;font:700 14px 'Chakra Petch';text-align:center;padding:6px}
@@ -145,6 +168,7 @@ input:not([type=range]),textarea{font:inherit;font-size:16px;padding:11px;backgr
 </script>
 <canvas id="c"></canvas>
 <div id="evbar" hidden></div>
+<div id="rotate"><i>📱</i><div>PUTAR HP KE MODE LANDSCAPE</div><small class="dim">Game ini hanya bisa dimainkan dalam posisi miring</small></div>
 <div id="maint" hidden><div class="box"><h2>MAINTENANCE</h2><p id="mtext" class="dim"></p></div></div>
 <div id="lobby">
  <div class="top"><h1>FIRE<b>GAME</b></h1><div class="money"><button id="me" hidden></button><span id="mc"></span><span id="mg"></span><button id="snd"></button></div></div>
@@ -162,6 +186,12 @@ input:not([type=range]),textarea{font:inherit;font-size:16px;padding:11px;backgr
  <div id="lrest" hidden><textarea id="lcode" rows="3" placeholder="Tempel kode cadangan di sini" aria-label="Kode cadangan"></textarea><button type="button" id="lgo">Pulihkan</button></div>
 </div></div>
 <div id="hud" hidden>
+ <div id="keybar">
+  <span><b>W A S D</b> gerak</span><span><b>SPASI</b> lompat</span><span><b>SHIFT</b> pelan</span><span><b>Z</b> jongkok</span>
+  <span><b>Q E</b> intip</span><span><b>R</b> isi</span><span><b>G</b> bom</span><span><b>C</b> asap</span>
+  <span><b>1 2 3</b> senjata</span><span><b>F</b> lihat</span><span><b>V</b> emote</span><span><b>B</b> toko</span>
+  <span><b>KLIK KIRI</b> tembak</span><span><b>KLIK KANAN</b> bidik</span><span><b>P</b> jeda</span>
+ </div>
  <div id="vig"></div><div id="fogv"></div><div id="dmg"></div><div id="scope" hidden></div><div id="reticle"></div><canvas id="radar" width="220" height="220"></canvas>
  <div id="score"></div><div id="feed"></div><div id="msg"></div><div id="spec"></div><div id="cross"></div><div id="hitm">✕</div>
  <div class="stat" id="hp"></div><div class="stat" id="ammo"></div>
@@ -539,7 +569,7 @@ var MODES={
  duel:['Duel 1v1','Satu lawan satu. Menang 5 ronde.']
 };
 
-var S={rank:{pts:0,w:0,l:0,top:0},pending:false,core:5,evo:{},emoteOwn:[],allies:3,foes:5,cos:null,cosOwn:[],coin:1500,gem:300,own:['p9','ar','knife'],skins:['std'],eq:{},primary:'ar',armor:0,pity:0,stat:{kill:0,head:0,win:0,play:0},claimed:{},daily:'',mute:false,map:0,mode:'tim',diff:'normal',set:null};
+var S={rank:{pts:0,w:0,l:0,top:0},pending:false,core:5,evo:{},emoteOwn:[],allies:3,foes:5,cos:null,cosOwn:[],coin:200,gem:100,own:['p9','ar','knife'],skins:['std'],eq:{},primary:'ar',armor:0,pity:0,stat:{kill:0,head:0,win:0,play:0},claimed:{},daily:'',mute:false,map:0,mode:'tim',diff:'normal',set:null};
 var TIERS=[['Perunggu',0,'#c08457'],['Perak',100,'#c8d2dc'],['Emas',250,'#ffcf4a'],['Platinum',450,'#5fe0d0'],['Berlian',700,'#6aa8ff'],['Master',1000,'#ff6a8a']];
 var DEF=JSON.stringify(S),DB={},USER=null;
 try{DB=JSON.parse(localStorage.getItem('garisapi_akun'))||{};var ses=localStorage.getItem('garisapi_sesi');if(ses&&Object.prototype.hasOwnProperty.call(DB,ses))USER=ses}catch(e){DB={}}
@@ -1556,13 +1586,14 @@ function update(dt){
   M.over-=dt;for(i=0;i<bots.length;i++){var eb=bots[i];if(eb.hp<=0)stepRag(eb,dt);else if(eb.em){eb.et+=dt;pose(eb.a,0,0,{em:eb.em,et:eb.et});draw(eb.a)}}
   if(M.over<=0){if(matchOver()){endMatch();return}newRound();return}
  }
+ if(P&&P.hp>0){var stL=1-Math.exp(-dt*26),ay=(P.dyaw||0)*stL,ap=(P.dpitch||0)*stL;P.yaw+=ay;P.dyaw=(P.dyaw||0)-ay;P.pitch=clamp(P.pitch+ap,-1.5,1.5);P.dpitch=(P.dpitch||0)-ap}
  live=P.hp>0;
  $('bBuy').hidden=!canBuy();$('bSpec').hidden=live;
  if(live){
   var mX=(keys.d?1:0)-(keys.a?1:0)+joy.x,mZ=(keys.s?1:0)-(keys.w?1:0)+joy.y,L=Math.hypot(mX,mZ);if(L>1){mX/=L;mZ/=L}
   var duck=P.crouch||keys.z;P.cr+=((duck?1:0)-P.cr)*Math.min(1,dt*10);
   var walk=duck||keys.shift||aim||leanT||keys.q||keys.e,speed=duck?2.3:walk?2.6:(cur()==='knife'?6.4:5.2);
-  var c=Math.cos(P.yaw),s=Math.sin(P.yaw);P.pos.x+=(mX*c+mZ*s)*speed*dt;P.pos.z+=(-mX*s+mZ*c)*speed*dt;
+  var c=Math.cos(P.yaw),s=Math.sin(P.yaw);var tvx=(mX*c+mZ*s)*speed,tvz=(-mX*s+mZ*c)*speed,ak=1-Math.exp(-dt*(L?13:20));P.mvx=(P.mvx||0)+(tvx-(P.mvx||0))*ak;P.mvz=(P.mvz||0)+(tvz-(P.mvz||0))*ak;P.pos.x+=P.mvx*dt;P.pos.z+=P.mvz*dt;
   if(M.buy>0){P.pos.x=clamp(P.pos.x,P.home.x-6,P.home.x+6);P.pos.z=clamp(P.pos.z,P.home.z-4,P.home.z+3)}
   push(P.pos,.38,P.pos.y);
   var fl=floorAt(P.pos),ground=P.pos.y<=fl+.02;
@@ -1891,7 +1922,7 @@ $('eReset').onclick=function(){S.set.hud={};applyHud();sel=null};$('eDone').oncl
 /* ---------- kontrol ---------- */
 function lock(){if(touch)return;try{var r=$('c').requestPointerLock();if(r&&r.catch)r.catch(function(){})}catch(e){}}
 function unlock(){try{if(document.exitPointerLock)document.exitPointerLock()}catch(e){}}
-function look(dx,dy,s){if(!P||P.hp<=0)return;var k=s*S.set.sens*(aim?Math.max(.15,camera.fov/75):1);P.yaw-=dx*k;P.pitch=clamp(P.pitch-dy*k,-1.5,1.5)}
+function look(dx,dy,s){if(!P||P.hp<=0)return;var k=s*S.set.sens*(aim?Math.max(.15,camera.fov/75):1);P.dyaw=(P.dyaw||0)-dx*k;P.dpitch=(P.dpitch||0)-dy*k}
 function pause(v){if(mode!=='game'||M.done)return;paused=v;fire=false;keys={};$('pause').hidden=!v;$('ptitle').textContent='Jeda';$('resume').hidden=false;
  $('pinfo').textContent=touch?'Geser kiri untuk jalan, geser kanan untuk melihat.':'WASD jalan · Z jongkok · G bom · C asap · F lihat senjata · V emote · Q/E intip · Shift pelan · Spasi lompat · R isi · 1/2/3 senjata · B toko · klik kanan bidik · P jeda';if(v)unlock();else if(!buyOpen)lock()}
 function lean(d){leanT=leanT===d?0:d;$('bLeanL').classList.toggle('on',leanT<0);$('bLeanR').classList.toggle('on',leanT>0)}
@@ -1963,7 +1994,7 @@ var prevKey='';
 function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2200)}
 function wallet(){$('mc').textContent='● '+(isVIP()?'∞':S.coin)+' koin';$('mg').textContent='◆ '+(isVIP()?'∞':S.gem)+' permata';var me=$('me');me.hidden=!USER;if(USER){var t=TIERS[tierOf(S.rank.pts)];me.textContent=DB[USER].name+' · '+t[0];me.style.borderColor=t[2]}$('snd').textContent=S.mute?'Suara: mati':'Suara: hidup'}
 var tab='home';
-var TABS=[['home','Lobby'],['char','Karakter'],['emote','Emote'],['evo','Evo Gun'],['shop','Shop'],['royale','Lucky Royale'],['weapon','Senjata'],['event','Event'],['set','Pengaturan']];
+var TABS=[['home','Lobby'],['char','Karakter'],['emote','Emote'],['evo','Evo Gun'],['shop','STORE'],['royale','Lucky Royale'],['weapon','Senjata'],['event','Event'],['set','Pengaturan']];
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function btn(text,fn,dis,cls){var b=el('button',cls,text);b.disabled=!!dis;b.onclick=function(){audio();sUI();fn()};return b}
 function card(title,sub,extra,button){var c=el('div','card','<h3>'+title+'</h3><small>'+sub+'</small>'+(extra||''));if(button)c.appendChild(button);return c}
@@ -2106,15 +2137,35 @@ function show(t,keep){
  }
  if(t==='set'){
   var box2=el('div','box');
-  function slider(label,key,min,max,step){var l=el('label','sl','<span>'+label+'</span>'),i=el('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=S.set[key];i.id='set-'+key;i.oninput=function(){S.set[key]=+i.value;volume();applyHud();save()};l.appendChild(i);box2.appendChild(l)}
+  function slider(label,key,min,max,step){var l=el('label','sl','<span>'+label+'</span>'),i=el('input'),vv=el('b','f',String(S.set[key]));i.type='range';i.min=min;i.max=max;i.step=step;i.value=S.set[key];i.id='set-'+key;i.oninput=function(){S.set[key]=+i.value;vv.textContent=String(Math.round(+i.value*100)/100);volume();applyHud();save()};l.appendChild(i);l.appendChild(vv);box2.appendChild(l)}
   slider('Sensitivitas','sens',.3,2.5,.1);slider('Volume','vol',0,1,.05);slider('Ukuran crosshair','csize',.6,2,.1);slider('Kejelasan tombol','alpha',.3,1,.05);
   box2.appendChild(el('b','f','Grafik (pilih Low kalau patah-patah)'));options(box2,[['rendah','Low (lancar)'],['sedang','Medium'],['tinggi','High (indah)']],S.set.q,function(v){S.set.q=v;autoScale=1;resize();renderer.shadowMap.needsUpdate=true});
   box2.appendChild(el('b','f','Warna crosshair'));options(box2,[['#7dffb0','Hijau'],['#ffffff','Putih'],['#ffe14a','Kuning'],['#ff5ad0','Pink']],S.set.cross,function(v){S.set.cross=v;applyHud()});
   box2.appendChild(el('b','f','Tampilkan FPS'));options(box2,[[true,'Ya'],[false,'Tidak']],S.set.fps,function(v){S.set.fps=v;applyHud()});
   box2.appendChild(btn('Atur HUD (geser & ubah ukuran tombol)',function(){editHud(true)},false,'go'));
-  pg.appendChild(accountBox());pg.appendChild(box2);
+  pg.appendChild(sysBox());pg.appendChild(accountBox());pg.appendChild(box2);
  }
  pg.scrollTop=keep?top:0;
+}
+
+/* ---------- layar penuh & sistem ---------- */
+function isFull(){return !!document.fullscreenElement}
+function enterFull(){
+ var d=document.documentElement;
+ try{var p=d.requestFullscreen&&d.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(e){}
+ try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(function(){})}catch(e){}
+}
+function toggleFull(){if(isFull()){try{document.exitFullscreen()}catch(e){}}else enterFull()}
+/* sekali saat sentuhan pertama, supaya langsung layar penuh */
+addEventListener('pointerdown',function once(){enterFull();removeEventListener('pointerdown',once)});
+function sysBox(){
+ var b=el('div','box');b.appendChild(el('h3','','Sistem'));
+ b.appendChild(el('small','dim','Layar penuh membantu tampilan lebih luas. Di iPhone, tambahkan ke layar utama dari menu Share.'));
+ var r=el('div','row');
+ r.appendChild(btn(isFull()?'Keluar layar penuh':'Layar penuh',function(){toggleFull();setTimeout(function(){show('set',true)},400)},false,'go'));
+ r.appendChild(btn(getLang()==='en'?'Language: English':'Bahasa: Indonesia',function(){setLang(getLang()==='en'?'id':'en');show('set',true)},false,'go'));
+ if(USER)r.appendChild(btn('Log Out',function(){if(confirm('Keluar dari akun ini?'))logout()},false,'go'));
+ b.appendChild(r);return b;
 }
 
 /* ---------- lucky royale ---------- */
@@ -2182,6 +2233,58 @@ requestAnimationFrame(loop);
 window.__gameReady=true;
 window.__ga={ups:function(){return ups},stairs:function(){return stairs},keys:function(){return keys},scene:scene,camera:camera,renderer:renderer,maps:MAPS,build:buildMap,path:path,state:function(){return{M:M,P:P,bots:bots,paused:paused,buyOpen:buyOpen,mode:mode}}};
 })();
+</script>
+
+<script>
+/* ---------- bahasa: Indonesia (default) / English ---------- */
+var FG_EN={
+ 'Lobby':'Lobby','Karakter':'Character','Emote':'Emote','STORE':'STORE','Lucky Royale':'Lucky Royale',
+ 'Senjata':'Weapons','Event':'Events','Pengaturan':'Settings','Masuk':'Log In','Daftar':'Sign Up',
+ 'Kembali':'Back','Buat akun':'Create account','Username':'Username','Password':'Password',
+ 'MASUK':'LOG IN','DAFTAR':'SIGN UP','Keluar akun':'Log out of account','Keluar layar penuh':'Exit fullscreen',
+ 'Layar penuh':'Fullscreen','Sistem':'System','Log Out':'Log Out','Akun':'Account',
+ 'Sensitivitas':'Sensitivity','Volume':'Volume','Ukuran crosshair':'Crosshair size','Kejelasan tombol':'Button clarity',
+ 'Tampilkan FPS':'Show FPS','Ya':'Yes','Tidak':'No','Hijau':'Green','Putih':'White','Kuning':'Yellow','Pink':'Pink',
+ 'Atur HUD (geser & ubah ukuran tombol)':'Edit HUD (drag & resize buttons)',
+ 'Buat kode cadangan':'Create backup code','Pulihkan dari kode cadangan':'Restore from backup code',
+ 'Masuk atau daftar. Akun disimpan di perangkat ini.':'Log in or sign up. Accounts are saved on this device.',
+ 'Warna crosshair':'Crosshair color','Grafik (pilih Low kalau patah-patah)':'Graphics (choose Low if laggy)',
+ 'Low (lancar)':'Low (smooth)','Medium':'Medium','High (indah)':'High (pretty)',
+ 'Sudah diklaim':'Claimed','Klaim':'Claim','Akun belum ada di perangkat ini.':'Account not found on this device.',
+ 'Sistem':'System'
+};
+function getLang(){try{return localStorage.getItem('firegame_lang')||'id'}catch(e){return 'id'}}
+function setLang(l){try{localStorage.setItem('firegame_lang',l)}catch(e){}applyLang()}
+var FG_ORIG=new WeakMap();
+function trText(node){
+ var v=node.nodeValue,t=v.trim();if(!t)return;
+ if(getLang()==='en'){var en=FG_EN[t];if(en){FG_ORIG.set(node,v);node.nodeValue=v.replace(t,en)}}
+ else if(FG_ORIG.has(node)){node.nodeValue=FG_ORIG.get(node);FG_ORIG.delete(node)}
+}
+function trAttr(el){
+ ['placeholder','aria-label'].forEach(function(a){
+  if(!el.hasAttribute(a))return;var key='__'+a,v=el.getAttribute(a),t=v.trim();
+  if(getLang()==='en'){var en=FG_EN[t];if(en){if(!el[key])el[key]=v;el.setAttribute(a,en)}}
+  else if(el[key]){el.setAttribute(a,el[key]);el[key]=null}
+ });
+}
+function trTree(root){
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);var n;
+ while((n=w.nextNode()))trText(n);
+ if(root.querySelectorAll)root.querySelectorAll('[placeholder],[aria-label]').forEach(trAttr);
+}
+var trBusy=false;
+function applyLang(){
+ trBusy=true;trTree(document.body);document.documentElement.lang=getLang()==='en'?'en':'id';trBusy=false;
+}
+new MutationObserver(function(muts){
+ if(trBusy)return;
+ muts.forEach(function(m){
+  m.addedNodes.forEach(function(nd){if(nd.nodeType===1)trTree(nd);else if(nd.nodeType===3)trText(nd)});
+  if(m.type==='characterData')trText(m.target);
+ });
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
+addEventListener('load',applyLang);
 </script>
 
 <script type="module">
