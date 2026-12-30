@@ -10,6 +10,8 @@
 <meta property="og:title" content="FireGame - FPS Taktis 3D">
 <meta property="og:description" content="FPS taktis 3D di browser. Main sekarang, tanpa install.">
 <meta property="og:image" content="https://GANTI-DOMAIN-KAMU.vercel.app/assets/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="FireGame">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -112,6 +114,19 @@ input:not([type=range]),textarea{font:inherit;font-size:16px;padding:11px;backgr
 .pick{background:rgba(14,22,30,.85);border:1px solid #2b3d4d;padding:7px 10px;font-size:13px;max-width:460px}.pick b{color:#ff7a1a}
 .modebox{display:flex;flex-direction:column;gap:8px;max-width:620px;margin:0 auto}.modebox .row{flex-wrap:wrap;gap:6px}.modebox .head{justify-content:space-between;align-items:center}.modebox .main button{flex:1;min-height:46px}
 @media(max-height:460px){.home .start.mode{font-size:18px;padding:9px 22px}}
+
+/* kehalusan UI */
+button{transition:transform .12s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s ease;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:not(:disabled):active{transform:scale(.95)}
+@media(hover:hover){button:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,122,26,.25)}}
+.card,.box{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+@media(hover:hover){.card:hover{transform:translateY(-2px)}}
+@keyframes fgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#page>*{animation:fgIn .28s ease both}
+#page{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bar i{transition:width .4s ease}
+#toast{transition:opacity .25s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <div id="boot">
  <div class="bs" id="bdev">
@@ -1994,7 +2009,7 @@ var prevKey='';
 function toast(t){var e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2200)}
 function wallet(){$('mc').textContent='● '+(isVIP()?'∞':S.coin)+' koin';$('mg').textContent='◆ '+(isVIP()?'∞':S.gem)+' permata';var me=$('me');me.hidden=!USER;if(USER){var t=TIERS[tierOf(S.rank.pts)];me.textContent=DB[USER].name+' · '+t[0];me.style.borderColor=t[2]}$('snd').textContent=S.mute?'Suara: mati':'Suara: hidup'}
 var tab='home';
-var TABS=[['home','Lobby'],['char','Karakter'],['emote','Emote'],['evo','Evo Gun'],['shop','STORE'],['royale','Lucky Royale'],['weapon','Senjata'],['event','Event'],['set','Pengaturan']];
+var TABS=[['home','Lobby'],['char','Karakter'],['emote','Emote'],['evo','Evo Gun'],['shop','STORE'],['royale','Lucky Royale'],['weapon','Senjata'],['event','Event'],['set','Pengaturan'],['about','Tentang']];
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function btn(text,fn,dis,cls){var b=el('button',cls,text);b.disabled=!!dis;b.onclick=function(){audio();sUI();fn()};return b}
 function card(title,sub,extra,button){var c=el('div','card','<h3>'+title+'</h3><small>'+sub+'</small>'+(extra||''));if(button)c.appendChild(button);return c}
@@ -2135,6 +2150,19 @@ function show(t,keep){
     btn(S.claimed[m[0]]?'Sudah diklaim':'Klaim',function(){S.claimed[m[0]]=1;S.coin+=m[4];S.gem+=m[5];redraw()},S.claimed[m[0]]||v<m[3])))});
   pg.appendChild(g);
  }
+ if(t==='about'){
+  var ab=el('div','box');ab.appendChild(el('h3','','Tentang FireGame'));
+  ab.appendChild(el('small','dim','FireGame adalah game FPS taktis 3D yang berjalan di browser. Semua karakter, senjata, dan tampilan dibuat orisinal, dan tidak berafiliasi dengan game lain.'));
+  [['Versi','1.0'],['Pengembang','FireGame Team'],['Mesin','Three.js (WebGL)'],['Platform','Browser & Android (WebView)']].forEach(function(r){ab.appendChild(el('div','row','<b class="f">'+r[0]+'</b><span>'+r[1]+'</span>'))});
+  pg.appendChild(ab);
+  var how=el('div','box');how.appendChild(el('h3','','Cara bermain'));
+  ['Gerakkan karakter dengan joystick kiri.','Geser layar kanan untuk membidik, tekan Tembak untuk menembak.','Ambil senjata dan item di peta, tetap berada di dalam zona aman.','Bertahan sampai akhir untuk menang dan naik peringkat.'].forEach(function(s,i){how.appendChild(el('small','dim',(i+1)+'. '+s))});
+  pg.appendChild(how);
+  var lg=el('div','box');lg.appendChild(el('h3','','Privasi & ketentuan'));
+  lg.appendChild(el('small','dim','Koin dan permata hanya mata uang dalam game, bukan uang asli. Data progres disimpan di perangkatmu dan di akun jika kamu masuk.'));
+  lg.appendChild(btn('Buka Pengaturan',function(){show('set')},false,'go'));
+  pg.appendChild(lg);
+ }
  if(t==='set'){
   var box2=el('div','box');
   function slider(label,key,min,max,step){var l=el('label','sl','<span>'+label+'</span>'),i=el('input'),vv=el('b','f',String(S.set[key]));i.type='range';i.min=min;i.max=max;i.step=step;i.value=S.set[key];i.id='set-'+key;i.oninput=function(){S.set[key]=+i.value;vv.textContent=String(Math.round(+i.value*100)/100);volume();applyHud();save()};l.appendChild(i);l.appendChild(vv);box2.appendChild(l)}
@@ -2143,7 +2171,7 @@ function show(t,keep){
   box2.appendChild(el('b','f','Warna crosshair'));options(box2,[['#7dffb0','Hijau'],['#ffffff','Putih'],['#ffe14a','Kuning'],['#ff5ad0','Pink']],S.set.cross,function(v){S.set.cross=v;applyHud()});
   box2.appendChild(el('b','f','Tampilkan FPS'));options(box2,[[true,'Ya'],[false,'Tidak']],S.set.fps,function(v){S.set.fps=v;applyHud()});
   box2.appendChild(btn('Atur HUD (geser & ubah ukuran tombol)',function(){editHud(true)},false,'go'));
-  pg.appendChild(sysBox());pg.appendChild(accountBox());pg.appendChild(box2);
+  pg.appendChild(sysBox());pg.appendChild(accountBox());pg.appendChild(box2);var ab2=el('div','box');ab2.appendChild(el('h3','','Info'));ab2.appendChild(btn('Tentang game',function(){show('about')},false,'go'));pg.appendChild(ab2);
  }
  pg.scrollTop=keep?top:0;
 }
@@ -2239,7 +2267,7 @@ window.__ga={ups:function(){return ups},stairs:function(){return stairs},keys:fu
 /* ---------- bahasa: Indonesia (default) / English ---------- */
 var FG_EN={
  'Lobby':'Lobby','Karakter':'Character','Emote':'Emote','STORE':'STORE','Lucky Royale':'Lucky Royale',
- 'Senjata':'Weapons','Event':'Events','Pengaturan':'Settings','Masuk':'Log In','Daftar':'Sign Up',
+ 'Senjata':'Weapons','Event':'Events','Pengaturan':'Settings','Tentang':'About','Tentang game':'About game','Tentang FireGame':'About FireGame','Cara bermain':'How to play','Privasi & ketentuan':'Privacy & terms','Buka Pengaturan':'Open Settings','Info':'Info','Masuk':'Log In','Daftar':'Sign Up',
  'Kembali':'Back','Buat akun':'Create account','Username':'Username','Password':'Password',
  'MASUK':'LOG IN','DAFTAR':'SIGN UP','Keluar akun':'Log out of account','Keluar layar penuh':'Exit fullscreen',
  'Layar penuh':'Fullscreen','Sistem':'System','Log Out':'Log Out','Akun':'Account',
