@@ -1,0 +1,9 @@
+FIREGAME - LINK PREVIEW, TEAM INFO, EVO EMOJI, KEY HINTS
+- Link preview: title, description, Open Graph and Twitter tags now sit inside <head> of index.html (before they were in <body>). New 1200x630 social card at assets/og-image.jpg (79 KB) and a PNG copy. og:image uses ?v=3 so chat apps fetch a fresh copy.
+- Chat apps cache link previews. A link already sent may keep its old look. Send the link with ?v=4 at the end, or use the Facebook Sharing Debugger / WhatsApp: wait for the cache to expire.
+- Trust pages: about.html (Team FireGame, Dev GarZx), privacy.html, robots.txt, .well-known/security.txt. About tab inside the game shows the same info.
+- Evo Guns: every Evo gun has its own emoji (Ember Dragon, Thunder Hawk, Neon Cobra) shown in the Evo page, weapon slot bar, ammo label, skin cards, and emote names. Evo slots are highlighted gold.
+- Key hints: button hints such as 1, Ctrl, G, R, Space are shown above on-screen buttons by default (Settings > Key hints: Always / PC only / Off). Press H in a match to hide or show them. Slot numbers are highlighted.
+- Battle Royale: default mode for new accounts, default map City Street. BR is only offered on city maps. The end screen shows placement.
+- Not tested in a browser. Checks run: JavaScript syntax, HTML structure, referenced files, duplicate functions.
+- No code change can guarantee that a browser or security vendor will never flag a site. These pages and the clear identity help; if a warning appears, request a review from the vendor.

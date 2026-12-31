@@ -1,0 +1,5 @@
+FIREGAME - NO EMOJI, IMAGE ICONS ONLY
+- Every emoji and pictograph symbol was removed from index.html, js/, css/, and README.md.
+- New SVG icons in assets/icons/: rank-0..5 (tiers), evo-ar / evo-sn / evo-smg (Evo Guns), coin, gem, armor, phone-rotate, hit-x, host, mode-br/rank/tim/dm/wave/sniper/pisau/duel.
+- Icons are used in: rank tab and cards, top bar, Evo page, weapon slots, ammo label, skin cards, wallet (coins/gems), mode picker, armor on the HUD, rotate-phone hint, hit marker, friends host label, README.
+- Checks run: JavaScript syntax, HTML structure, JSON, all icon files exist, a scan of all text files finds no emoji. Not tested in a browser.

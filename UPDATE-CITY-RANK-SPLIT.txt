@@ -1,0 +1,6 @@
+FIREGAME - CITY BATTLE ROYALE, RANK INFO, PROJECT SPLIT, README
+- Battle Royale is limited to city maps: City Street, Neon Downtown (night), Harbor District, Old Quarter. The map picker only lists these when Battle Royale is selected.
+- New Rank tab (also opened by tapping your name in the top bar): tier emoji, progress, ladder with thresholds and first-time rewards, win/loss stats, and how ranked scoring works.
+- The single index.html was split into index.html, css/main.css, js/boot.js, js/game.js, js/i18n.js, js/firebase-config.js, js/friends.js.
+- README.md added with banner, features, rank table, controls, project structure, and setup. Images are generated illustrations and top-down layouts drawn from the real map data, not in-game screenshots.
+- Checks run: JavaScript syntax for every file, JSON validity, HTML structure, duplicate function definitions, referenced files exist. Not tested in a browser or on a GPU.
