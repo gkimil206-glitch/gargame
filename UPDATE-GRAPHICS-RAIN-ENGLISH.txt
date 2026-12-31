@@ -1,0 +1,20 @@
+FIREGAME - GRAPHICS MENU, RAIN, AUTO FULLSCREEN, ENGLISH UI
+
+GRAPHICS MENU (Settings > Graphics)
+- Quality preset (Low/Medium/High), render scale 50-100%, shadow quality (Auto/Off/Low/High), soft shadows and city light reflections, weather mode and rain intensity, color look, frame rate limit (Unlimited/30/45/60), adaptive performance, photo textures, model detail, FPS counter, reset to defaults.
+
+RAIN
+- Rain falls in City Street and Rain Station in Auto mode, can be forced on or off, and has an intensity slider. Rain also adds wet-surface reflections, shorter view distance, and a rain sound.
+- Rain is a lightweight particle effect; it does not splash or soak characters.
+
+AUTO WEBGL / FULLSCREEN / LANDSCAPE
+- The game uses WebGL2 automatically; there is no renderer choice. An error is shown if the device does not support WebGL2.
+- Fullscreen and landscape are requested on the first tap, click, or key press and again when a match starts. Browsers only allow this after a user gesture, and some (for example iPhone Safari) do not support it. Settings > Auto fullscreen & landscape turns it off.
+- A web app manifest (manifest.webmanifest) requests fullscreen + landscape when the site is installed to the home screen.
+
+ENGLISH
+- The game interface, friends/party UI, and settings are in English only. The language toggle was removed. Internal save keys and some code comments were not changed.
+
+LIMITS
+- Not tested in a browser or on a GPU. Checks run: JavaScript syntax, rain geometry generation, ZIP integrity.
+- Friends, party invites, and chat still need the Firebase setup described in SETUP-TEMAN-UID.txt (written in Indonesian).

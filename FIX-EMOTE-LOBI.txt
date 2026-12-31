@@ -1,0 +1,7 @@
+FIREGAME - PERBAIKAN TOMBOL EMOTE & UI LOBI
+- PC: membuka lingkaran emote dengan V tidak lagi memicu layar jeda saat kursor dilepas.
+- Lobi: ketuk karakter di tab Emote sekarang memakai posisi kamera tab tersebut, sehingga area ketuk sesuai karakter.
+- Tab Emote menyisakan ruang untuk karakter; daftar emote tidak menutupi area ketuk.
+- Lingkaran emote menyesuaikan jumlah emote dan ukuran layar, ditahan agar tidak keluar layar, dan ditutup saat mulai pertandingan.
+- Layar landscape pendek: bilah atas, menu, tombol mulai, dan kotak info diperkecil.
+- Belum diuji di browser/HP; yang diperiksa: sintaks JavaScript, hit-test matematis posisi karakter, dan integritas ZIP.

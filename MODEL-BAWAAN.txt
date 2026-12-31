@@ -1,0 +1,9 @@
+FIREGAME — MODEL BAWAAN SEDERHANA
+Default low-poly: kepala sphere 8x6, anggota tubuh tabung 6 sisi, torso/rompi/sepatu bentuk kotak. Geometri bagian tubuh digabung dan disimpan dalam cache.
+Senjata tetap memakai profil bentuk dan titik pegangan lama, dengan bevel dimatikan dan laras 6 sisi. Model senjata tetap dibedakan oleh profil masing-masing; magazine group dan optic tetap dipertahankan.
+Rig prosedural/IK berjalan, jongkok, reload dan emote lama tetap dipakai. Tidak ada animasi baru dari motion capture dan tidak ada model eksternal.
+Warna kostum dipakai tetapi detail bentuk rambut/baju/aksesori pada mode sederhana tidak identik dengan versi detail. Pilih model detail jika ingin bentuk kosmetik lengkap.
+Pengaturan > Model karakter & senjata > Ganti model. Pilihan disimpan di browser dan memuat ulang halaman.
+Model bawaan ini tidak membutuhkan unduhan GLB/GLTF. Tekstur foto lingkungan opsional dari pembaruan sebelumnya tetap terpisah dan bisa dinonaktifkan di Pengaturan.
+UID, undangan ruang dan chat tetap disertakan; tetap perlu konfigurasi Firebase sesuai panduan.
+Belum diuji render GPU/animasi di browser. Pemeriksaan otomatis hanya sintaks JavaScript, struktur ZIP dan pembuatan geometri dasar.

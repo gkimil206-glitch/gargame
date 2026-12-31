@@ -1,0 +1,35 @@
+FIREGAME - PEMBARUAN BATTLE ROYALE, EMOTE, MAP, SUARA RUANGAN
+
+Ini game orisinal FireGame: nama mode, gambar, tampilan, zona, dan aturan dibuat sendiri. Tidak memakai aset atau karakter game lain.
+
+BATTLE ROYALE
+- Mode baru: Battle Royale. Pilih titik mendarat di peta, terjun dari ketinggian, ambil peti emas untuk senjata/rompi/nyawa.
+- Zona aman menyempit dalam 5 fase. Di luar zona pemain dan bot terkena kerusakan. Menang jika semua lawan tersingkir.
+- Semua lawan adalah bot dan menyerang pemain. Ini bukan multiplayer online; ruang tim dan chat belum memulai pertandingan bersama.
+- Gambar kartu mode: assets/modes/royale.jpg (dibuat orisinal).
+
+PETA
+- 12 peta total. Baru: Pulau Karang, Stasiun Hujan, Menara Es, Lembah Batu.
+
+EMOTE
+- Akun/pemain baru tidak punya emote. Semua emote non-Evo dibeli di STORE.
+- Di lobby: ketuk karakter, lalu pilih lingkaran emote. Saat bermain: tombol EMOTE/V menampilkan lingkaran emote yang dimiliki.
+- Data lama: hormat/lambai tidak lagi gratis kecuali sudah ada di daftar emoteOwn.
+
+TOMBOL
+- Tombol layar juga tampil di PC. Label tombol keyboard muncul di atas tombol: Klik kiri/kanan, Spasi, R, Q/E, G, C, F, Ctrl/Z, Shift, V, B, P/Esc.
+- Joystick disembunyikan di PC. Tombol PELAN memakai Shift.
+- Ctrl+W tetap ditangani browser dan dapat menutup tab; pakai Z jika bentrok.
+
+SUARA
+- Gema ruangan memakai ConvolverNode. Nilainya mengikuti seberapa tertutup posisi pemain berdasarkan jarak dinding. Slider: Pengaturan > Gema ruangan.
+
+PERBAIKAN
+- Keyboard tidak lagi memicu jeda saat memilih titik terjun.
+- Lucky Royale tidak dapat diputar saat sedang dalam pertandingan.
+- Tombol HP/PC memakai input yang sesuai.
+
+BATAS
+- Pemeriksaan sintaks JavaScript, logika fase zona, struktur ZIP, dan jumlah peta lolos lokal.
+- Belum diuji di browser/GPU: hit-test ketuk karakter, posisi lingkaran emote, render ring zona, loot, mendarat, dan performa BR.
+- Fitur teman/ruang/chat tetap memerlukan konfigurasi Firebase terpisah.

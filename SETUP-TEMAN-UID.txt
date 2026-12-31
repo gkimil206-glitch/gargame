@@ -1,0 +1,41 @@
+FIREGAME — PERTEMANAN UID
+
+1. Di Firebase Console proyek yang sama dengan firebaseConfig, buka Authentication > Sign-in method. Aktifkan Anonymous.
+2. Di Authentication > Settings > Authorized domains, tambahkan firegamecd.vercel.app jika diperlukan.
+3. Realtime Database > Rules: gabungkan cabang "social" dari social.rules.example.json ke aturan yang sudah ada.
+   JANGAN langsung menimpa seluruh aturan produksi. File contoh menolak semua akses di root dan belum menyertakan jalur config/users/admin lama.
+   Pastikan tidak ada .read:true atau .write:true di root atau ancestor /social. Izin parent tidak bisa dibatalkan oleh aturan anak.
+   Pertahankan jalur config/users dengan aturan aman yang sesuai implementasi lama. Jangan membuka database ke publik untuk mengatasi permission denied.
+4. Deploy isi ZIP ke hosting. Tidak ada perubahan Firebase yang diterapkan otomatis oleh ZIP ini.
+5. Uji memakai dua browser/perangkat: buka Teman, salin UID sosial, kirim permintaan dari A ke B. Di B pilih Terima. Segarkan A bila belum berubah.
+6. Uji penolakan, pembatalan, penghapusan teman, UID salah dan percobaan menerima permintaan sebagai pengirim memakai Rules Emulator sebelum produksi.
+
+BATASAN
+UID sosial memakai identitas anonymous Firebase dan berbeda dari ID akun lokal. Tidak memerlukan email/password dari pemain. UID bukan kata sandi.
+Identitas melekat pada browser/perangkat; menghapus data browser atau mengganti perangkat tidak memulihkan identitas lama. Belum ada linking akun atau pemulihan.
+Bukan multiplayer: daftar teman belum dapat mengundang ke pertandingan. Belum ada status online atau chat.
+Aturan contoh dan kode belum diuji dengan Firebase Emulator/live Firebase. Perlu mengaktifkan proteksi penyalahgunaan/rate limiting sebelum rilis publik besar.
+Pendaftaran profil hanya menyimpan active:true; daftar teman menampilkan UID, bukan nama akun yang belum diverifikasi.
+SDK Firebase diseragamkan ke 12.0.0 pada halaman ini.
+
+
+PEMBARUAN UNDANGAN RUANG TIM
+Gabungkan juga cabang social/rooms dan social/invites dari contoh aturan terbaru ke database. Push file saja tidak mengubah Rules Firebase.
+Cara uji: A dan B berteman > A tekan Undang mabar > B Terima undangan > dua UID tampil di ruang > keduanya tekan Saya siap.
+Ketua dapat mengundang, mengeluarkan anggota, dan menutup ruang. Anggota dapat keluar. Kapasitas 4 pemain. Undangan berlaku 5 menit.
+Undangan hanya untuk teman yang diterima; pengecekan juga dilakukan pada aturan saat bergabung.
+Ruang dan status siap diperbarui melalui listener Realtime Database. Tidak ada tombol Mulai palsu: sinkronisasi pertandingan multiplayer belum dibuat.
+Jika keluar tanpa menutup ruang, ruang tetap tersimpan. Tidak ada status online atau pembersihan otomatis ruang terlantar. Tiap browser hanya menampilkan satu ruang aktif; penegakan global satu ruang per UID belum tersedia.
+Menghapus pertemanan tidak otomatis mengeluarkan pemain yang sudah berada dalam ruang. Ketua perlu mengeluarkannya atau pemain keluar sendiri.
+Pemeriksaan sintaks JavaScript dan ekspresi aturan dilakukan lokal. Belum diuji di Firebase Emulator maupun dua perangkat sungguhan.
+
+
+PEMBARUAN CHAT RUANG
+Gabungkan cabang social/chats dari contoh Rules terbaru ke aturan database yang ada. Jangan mengaktifkan read/write publik di root atau social.
+Chat menggunakan social/chats/{ketua}/{epoch-ruang}/{messageId}. Hanya anggota ruang dengan epoch yang sama yang dapat membaca/mengirim. Undangan saja tidak memberi akses chat.
+UI meminta 100 pesan terakhir, maksimal 300 karakter/pesan, menampilkan UID dan waktu. Teks ditampilkan melalui textContent, bukan HTML.
+Pengiriman memakai timestamp server. Pesan hanya dapat ditulis sekali; pengirim tidak bisa mengubah pesan atau mengaku sebagai UID lain melalui aturan ini.
+Pembatasan 1,5 detik di antarmuka BUKAN rate limit server. Sebelum rilis luas diperlukan perlindungan spam dan App Check/rate limiting backend yang sesuai.
+Pesan tersimpan di database meskipun ruang ditutup. Sesi ruang baru tidak membaca sesi lama. Belum ada penghapusan otomatis atau fitur laporan/blokir pesan; admin perlu kebijakan retensi/pembersihan.
+Saat anggota keluar/dikeluarkan, akses baca berikutnya ditolak; pesan yang sebelumnya diterima tidak dapat ditarik dari perangkat penerima.
+Pengujian wajib: A/B dalam ruang bertukar pesan, C nonanggota gagal baca/tulis, B dikeluarkan gagal kirim, buat ruang baru tidak melihat chat lama. Uji rules dengan Emulator.

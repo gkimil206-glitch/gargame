@@ -1,0 +1,8 @@
+FIREGAME - BAYANGAN & PANTULAN CAHAYA KOTA
+- Bayangan lembut: pengambilan sampel bayangan 3x3 saat kualitas Tinggi atau saat opsi Bayangan lembut aktif. Otomatis dimatikan jika FPS menurun dan Optimasi FPS menurunkan skala.
+- Peta Jalan Kota memakai arah matahari sendiri sehingga bayangan lebih panjang. Peta lain tetap memakai arah lama.
+- Bayangan peta tetap statis; bayangan karakter dan bot berupa bayangan lembut yang mengikuti arah matahari, bukan bayangan dinamis penuh.
+- Jalan basah: permukaan datar di Jalan Kota menerima pantulan langit, tepi sudut pandang, dan kilau matahari.
+- Pantulan lampu kota: lingkaran dan garis cahaya di jalan dari lampu lalu lintas, papan iklan, dan lampu jalan. Ini efek tambahan sederhana, bukan pantulan real-time sesungguhnya.
+- Pengaturan > Bayangan lembut & pantulan lampu kota dapat mematikan semuanya.
+- Belum diuji di browser/GPU. Pemeriksaan: sintaks JavaScript dan ZIP. Shader belum dikompilasi pada GPU.

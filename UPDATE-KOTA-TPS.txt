@@ -1,0 +1,14 @@
+FIREGAME - KAMERA ORANG KETIGA & GAYA KOTA
+Gaya ini orisinal FireGame: peta, papan iklan, karakter, HUD, dan nama dibuat sendiri. Tidak memakai nama, karakter, atau aset game lain.
+
+- Kamera orang ketiga (default): karakter pemain terlihat dari belakang bahu, mengikuti gerak, bidikan, jongkok, dan senjata. Pengaturan > Sudut kamera dapat kembali ke orang pertama. Saat membidik dengan scope jauh, kamera otomatis kembali ke orang pertama.
+- Tembakan memakai garis bidik dari kamera di mode orang ketiga.
+- Peta baru: Jalan Kota (jalan raya, marka, lampu lalu lintas, mobil/penghalang, dan papan iklan orisinal).
+- Warna grafik: Kota cerah/Alami (filter warna tambahan pada canvas, dapat mengurangi performa di HP lemah).
+- HUD: tombol bulat, slot senjata dan bar nyawa di bawah tengah. Pengaturan > Gaya tombol dapat kembali ke kotak.
+- Model karakter default sekarang memakai model detail bawaan. Model sederhana tetap tersedia di Pengaturan.
+
+BATAS
+- Grafik tetap dibuat dari bentuk 3D prosedural dan tekstur sederhana; tidak mencapai tingkat realisme game komersial AAA.
+- Untuk karakter lebih realistis dibutuhkan model GLB/GLTF berlisensi, pemuat model, rig, dan animasi.
+- Belum diuji di browser/GPU. Pemeriksaan: sintaks JavaScript dan ZIP.

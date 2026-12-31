@@ -1,0 +1,10 @@
+FIREGAME — SUARA SENJATA & LANGKAH
+19 WAV mono PCM 16-bit 24 kHz di assets/audio/. Dibuat secara sintetis khusus pembaruan ini; bukan rekaman senjata atau sampel dari game lain.
+7 profil tembakan: pistol, SMG, rifle/DMR, shotgun, sniper, LMG, rail. Pitch sedikit bervariasi tiap tembakan.
+12 sampel langkah: 2 variasi beton, logam, kayu, pasir, salju, rumput. Permukaan diperkirakan dari peta dan ketinggian, BUKAN deteksi material setiap mesh.
+Langkah pemain dipicu jarak perpindahan horizontal setelah koreksi tabrakan, saat menyentuh tanah dan memberi input gerak. Tidak ada langkah saat hanya menahan jalan ke dinding tanpa perpindahan. Jongkok dan berjalan pelan lebih lirih. Pendaratan menggunakan sampel langkah dengan nada lebih rendah.
+Suara bot diberi pan kiri-kanan berdasarkan arah relatif pemain dan dilemahkan menurut jarak. Tidak ada simulasi penghalang suara atau akustik ruangan.
+Web Audio dimulai setelah interaksi pengguna. Aset WAV dimuat dari hosting game sendiri. Jika belum siap/gagal, suara synth sebelumnya menjadi cadangan. Semua suara tetap mengikuti volume utama/mute.
+Pengaturan: Volume senjata, Volume langkah kaki, Tes senjata, Tes langkah dan status muat audio. Pada tes pertama audio mungkin masih memakai suara cadangan; coba setelah 19/19 siap.
+Batas total voice 28 untuk membatasi sumber suara bersamaan. File PCM diperiksa tidak kosong dan tidak melampaui amplitudo maksimum; sintaks kode diperiksa. Belum diuji dengar, latensi atau perangkat fisik/browser.
+Chat/ruang tim/UID tetap disertakan dan tetap memerlukan aturan Firebase sesuai panduan.

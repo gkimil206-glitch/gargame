@@ -1,0 +1,10 @@
+FIREGAME — TEXTURES FOTO ONLINE
+Aset sumber: Poly Haven (CC0). Daftar sumber di assets/photo-assets.json.
+Loader mengambil metadata lewat API Poly Haven lalu memuat diffuse JPG 1K. File gambar asli TIDAK dibundel dalam ZIP ini. Browser perlu akses API dan host gambar melalui CORS.
+Jika API/gambar gagal, material prosedural lama tetap tampil. Lihat Pengaturan > Tekstur foto lingkungan untuk status berhasil/gagal. Tidak mengklaim gambar berhasil terunduh sebelum status siap.
+Material beton dipasang pada dinding/lantai, kayu pada peti, metal pada permukaan logam. Ini bukan penggantian model 3D.
+Hanya diffuse/albedo digunakan. Normal map, roughness map dan displacement dari paket PBR belum diintegrasikan. Nilai roughness/metalness memakai parameter material, bukan map foto.
+Pengaturan Aktif/Nonaktif mengganti foto/fallback. Jika awalnya nonaktif, aktifkan lalu muat ulang untuk mulai unduhan.
+Aset online berarti browser menghubungi server pihak ketiga. Bisa menambah waktu muat, konsumsi data dan penggunaan memori GPU.
+Untuk produksi, unduh dan self-host aset agar tidak bergantung layanan pihak ketiga.
+Kode hanya diperiksa sintaks; fetch API, pemuatan CORS, shader dan visual belum diuji di browser.

@@ -1,0 +1,120 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "social": {
+      "profiles": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['active']) && newData.child('active').val() === true",
+          "active": {},
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "outgoing": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          "$peer": {
+            ".write": "auth != null && auth.uid === $uid && $peer !== $uid",
+            ".validate": "newData.val() === true"
+          }
+        }
+      },
+      "requests": {
+        "$to": {
+          ".read": "auth != null && auth.uid === $to",
+          "$from": {
+            ".read": "auth != null && (auth.uid === $to || auth.uid === $from)",
+            ".write": "auth != null && $to !== $from && ((!newData.exists() && (auth.uid === $to || auth.uid === $from)) || (!data.exists() && auth.uid === $from && root.child('social/profiles').child($to).exists() && newData.child('status').val() === 'pending') || (data.child('status').val() === 'pending' && auth.uid === $to && newData.child('status').val() === 'accepted' && newData.child('createdAt').val() === data.child('createdAt').val()))",
+            ".validate": "newData.hasChildren(['status','createdAt'])",
+            "status": {
+              ".validate": "newData.val() === 'pending' || newData.val() === 'accepted'"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "rooms": {
+        "$host": {
+          ".read": "auth != null && (auth.uid === $host || data.child('members').child(auth.uid).exists() || (root.child('social/invites').child(auth.uid).child($host).child('status').val() === 'pending' && root.child('social/invites').child(auth.uid).child($host).child('expires').val() > now && root.child('social/invites').child(auth.uid).child($host).child('epoch').val() === data.child('epoch').val()))",
+          ".write": "auth != null && auth.uid === $host && (!newData.exists() || (!data.exists() && newData.child('members').numChildren() === 1))",
+          ".validate": "newData.hasChildren(['host','epoch','members']) && newData.child('host').val() === $host && newData.child('members').child($host).exists() && newData.child('members').numChildren() <= 4",
+          "host": {
+            ".validate": "newData.val() === $host"
+          },
+          "epoch": {
+            ".validate": "newData.isNumber() && ((!data.exists() && newData.val() <= now && newData.val() > now - 600000) || newData.val() === data.val())"
+          },
+          "members": {
+            "$member": {
+              ".write": "auth != null && ((auth.uid === $host && !newData.exists() && $member !== $host) || (auth.uid === $member && $member !== $host && (!newData.exists() || data.exists() || (root.child('social/rooms').child($host).exists() && root.child('social/rooms').child($host).child('members').numChildren() < 4 && root.child('social/invites').child($member).child($host).child('status').val() === 'pending' && root.child('social/invites').child($member).child($host).child('expires').val() > now && root.child('social/invites').child($member).child($host).child('epoch').val() === root.child('social/rooms').child($host).child('epoch').val() && (root.child('social/requests').child($host).child(auth.uid).child('status').val() === 'accepted' || root.child('social/requests').child(auth.uid).child($host).child('status').val() === 'accepted')))) || (auth.uid === $host && auth.uid === $member && data.exists() && newData.exists()))",
+              ".validate": "newData.hasChildren(['ready'])",
+              "ready": {
+                ".validate": "newData.isBoolean()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "invites": {
+        "$to": {
+          ".read": "auth != null && auth.uid === $to",
+          "$host": {
+            ".read": "auth != null && (auth.uid === $to || auth.uid === $host)",
+            ".write": "auth != null && $to !== $host && ((!newData.exists() && (auth.uid === $to || auth.uid === $host)) || (auth.uid === $host && newData.child('status').val() === 'pending' && (root.child('social/requests').child($to).child($host).child('status').val() === 'accepted' || root.child('social/requests').child($host).child($to).child('status').val() === 'accepted') && root.child('social/rooms').child($host).exists() && newData.child('epoch').val() === root.child('social/rooms').child($host).child('epoch').val() && newData.child('expires').val() > now && newData.child('expires').val() <= now + 600000) || (auth.uid === $to && data.child('status').val() === 'pending' && newData.child('epoch').val() === data.child('epoch').val() && newData.child('expires').val() === data.child('expires').val() && newData.child('status').val() === 'accepted' && root.child('social/rooms').child($host).child('members').child($to).exists() && root.child('social/rooms').child($host).child('epoch').val() === data.child('epoch').val()))",
+            ".validate": "newData.hasChildren(['status','epoch','expires'])",
+            "status": {
+              ".validate": "newData.val() === 'pending' || newData.val() === 'accepted'"
+            },
+            "epoch": {
+              ".validate": "newData.isNumber()"
+            },
+            "expires": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "chats": {
+        "$host": {
+          "$epoch": {
+            ".read": "(auth != null && root.child('social/rooms').child($host).child('members').child(auth.uid).exists() && root.child('social/rooms').child($host).child('epoch').val() == $epoch) && query.orderByKey && query.limitToLast != null && query.limitToLast > 0 && query.limitToLast <= 100",
+            "$message": {
+              ".write": "(auth != null && root.child('social/rooms').child($host).child('members').child(auth.uid).exists() && root.child('social/rooms').child($host).child('epoch').val() == $epoch) && !data.exists() && newData.exists()",
+              ".validate": "newData.hasChildren(['sender','text','sentAt'])",
+              "sender": {
+                ".validate": "newData.isString() && newData.val() === auth.uid"
+              },
+              "text": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 300"
+              },
+              "sentAt": {
+                ".validate": "newData.isNumber() && newData.val() === now"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

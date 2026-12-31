@@ -1,0 +1,8 @@
+FIREGAME — LANDSCAPE & GRAFIK
+Game sudah menggunakan renderer WebGL2 kustom. Objek T pada proyek adalah lapisan kompatibilitas internal, bukan bukti library Three.js resmi; tidak ada migrasi mesin baru di pembaruan ini.
+Landscape diminta setelah interaksi layar; fullscreen diselesaikan sebelum lock orientasi. Browser yang menolak lock tetap menampilkan petunjuk untuk memiringkan HP. Ini bukan jaminan semua browser akan berputar otomatis.
+Pengaturan: Low / Medium / High dan Optimasi FPS otomatis. Optimasi mengurangi resolusi setelah FPS rendah selama beberapa sampel dan mengurangi bayangan/detail di skala rendah.
+Dibatasi jumlah piksel per frame dan resolusi shadow mobile agar tidak berlebihan. Tidak menjamin bebas lag: tetap tergantung GPU, suhu, jumlah objek, dan browser.
+High menggunakan pemetaan warna filmic, saturasi lebih netral; model dan tekstur tetap aset prosedural lama, bukan fotorealistis.
+JavaScript diperiksa sintaks. Shader GPU, orientasi, dan performa belum diuji pada perangkat fisik/browser.
+Chat/ruang tim/UID tetap disertakan; pengaturan Firebase tetap mengikuti SETUP-TEMAN-UID.txt.
