@@ -1,0 +1,8 @@
+FIREGAME - SMOOTHER CHARACTERS AND CINEMATIC LOOK
+- Character motion: joints (torso, hips, shoulders, head, hands) now ease toward their target pose instead of snapping, so aiming, crouching, reloading and turning look less stiff. Feet stay exact to avoid sliding.
+- Added breathing, weight shift, hip sway and a slight head sway.
+- Hair physics: Brown Ponytail and Long Silver hair now have a separate strand that swings with movement (spring simulation).
+- Limbs use more segments for smoother silhouettes.
+- Graphics > Color look: new Cinematic (default for new players), stronger Vivid city, Natural. Cinematic adds a soft vignette.
+- City Street sky is a deeper, more saturated blue.
+- Checks: JavaScript syntax; pose and hair simulation ran in a Node test with no NaN values and eased transitions. Not tested in a browser or on a GPU.

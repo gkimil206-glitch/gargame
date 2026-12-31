@@ -55,7 +55,7 @@ function partyPanel(){
 }
 function paint(){if(!root||!root.isConnected)return;root.replaceChildren();panel('FireGame Friends');
  if(error)panel('Status').append(dom('p',error));
- if(!user){panel('Connection').append(dom('p','The friends service is not ready. Enable Anonymous Authentication and install the database rules from the setup guide.'));return}
+ if(!user){const cp=panel('Connection');cp.append(dom('p',connecting?'Connecting...':'The friends service is not connected yet.'));if(!connecting){const ol=dom('ol');['Firebase Console > Build > Authentication > Sign-in method > enable Anonymous.','Authentication > Settings > Authorized domains > add firegamecd.vercel.app.','Realtime Database > Rules > merge social.rules.example.json and Publish.'].forEach(t=>ol.append(dom('li',t)));cp.append(ol);cp.append(button('Retry',connect))}return}
  const me=panel('Your social UID');const uid=dom('input');uid.value=user.uid;uid.readOnly=true;uid.style.cssText='width:100%;user-select:text;touch-action:auto';me.append(uid,button('Copy UID',async()=>{try{await navigator.clipboard.writeText(user.uid)}catch(e){uid.select();error='Copy the UID from the field above manually.';paint()}}));me.append(dom('p','This UID is only for friends and differs from your old account ID. Keep your browser data so your identity stays available.'));
  partyPanel();
  const add=panel('Add by UID');const input=dom('input');input.placeholder='Paste your friend\'s social UID';input.maxLength=128;input.style.cssText='user-select:text;touch-action:auto;width:100%;margin:8px 0';add.append(input,button('Send request',async()=>{const peer=input.value.trim();if(!/^[A-Za-z0-9_-]{1,128}$/.test(peer)||peer===user.uid)throw Error('Invalid UID, or it is your own UID.');const profile=await api.get(path('profiles/'+peer));if(!profile.exists())throw Error('UID not found. Ask your friend to open the Friends menu first.');const existing=await api.get(path('requests/'+peer+'/'+user.uid));if(existing.exists())throw Error('A request already exists.');if(incoming[peer])throw Error('This player already sent you a request; accept it below.');await api.set(path('outgoing/'+user.uid+'/'+peer),true);await api.set(path('requests/'+peer+'/'+user.uid),{status:'pending',createdAt:Date.now()});error='Request sent, waiting for approval.';await refresh()}));
@@ -71,7 +71,19 @@ function paint(){if(!root||!root.isConnected)return;root.replaceChildren();panel
 async function refresh(){if(!user||busy)return;busy=true;try{const snap=await api.get(path('outgoing/'+user.uid));outgoing=snap.val()||{};rows=await Promise.all(Object.keys(outgoing).map(async peer=>{const r=await api.get(path('requests/'+peer+'/'+user.uid));return[peer,r.val()]}))}catch(e){error=e.message}finally{busy=false;paint()}}
 window.FGFriends={mount(e){root=e;paint();refresh()}};
 const initial=document.getElementById('fg-friends');if(initial)window.FGFriends.mount(initial);
-try{
+let poll=null,fgApp=null,connecting=false;
+function friendly(e){
+ const c=String(e&&e.code||e&&e.message||'');
+ if(/admin-restricted-operation|operation-not-allowed/.test(c))return 'Anonymous sign-in is turned off in your Firebase project. Fix: open Firebase Console > Build > Authentication > Sign-in method > Anonymous > Enable > Save. Then press Retry.';
+ if(/unauthorized-domain/.test(c))return 'This website is not allowed in Firebase. Fix: Firebase Console > Authentication > Settings > Authorized domains > Add domain: firegamecd.vercel.app. Then press Retry.';
+ if(/permission[_-]denied/i.test(c))return 'The database rules block the friends data. Fix: merge the social rules from social.rules.example.json into Realtime Database > Rules and Publish. Then press Retry.';
+ if(/network|failed to fetch|import/i.test(c))return 'No connection to Firebase. Check your internet and press Retry.';
+ if(/api-key/.test(c))return 'The Firebase API key is not valid. Check js/friends.js config. Then press Retry.';
+ return 'Friends service error: '+(e&&e.message||c);
+}
+async function connect(){
+ if(connecting)return;connecting=true;error='';paint();
+ try{
  const [{initializeApp},authMod,dataMod]=await Promise.all([import('https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js')]);
  const config={
     apiKey: "AIzaSyAhA526T0pVbUcsE9duuR8F4nqE0SsCwUs",
@@ -83,7 +95,7 @@ try{
     appId: "1:546007017652:web:afd6a5a5fa044200984fe1",
     measurementId: "G-Y7P99JC6ZG"
   };
- const app=initializeApp(config,'firegame-social');api=dataMod;db=api.getDatabase(app);const auth=authMod.getAuth(app);
+ const app=fgApp||(fgApp=initializeApp(config,'firegame-social'));api=dataMod;db=api.getDatabase(app);const auth=authMod.getAuth(app);
  await authMod.setPersistence(auth,authMod.browserLocalPersistence);
  const cred=await authMod.signInAnonymously(auth);user=cred.user;
  await api.set(path('profiles/'+user.uid),{active:true});
@@ -91,4 +103,7 @@ try{
  api.onValue(path('invites/'+user.uid),s=>{invites=s.val()||{};paint()},e=>{error=e.message;paint()});
  let saved=null;try{saved=localStorage.getItem('fg_party_'+user.uid)}catch(e){}if(saved)watchRoom(saved);
  await refresh();setInterval(()=>{if(root?.isConnected&&!document.hidden)refresh()},15000);
-}catch(e){error='Friends service: '+e.message;paint()}
+ }catch(e){user=null;error=friendly(e)}finally{connecting=false;paint()}
+}
+window.FGRetry=connect;
+connect();

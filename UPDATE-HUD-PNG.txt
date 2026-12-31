@@ -1,0 +1,9 @@
+FIREGAME - IMAGE-ONLY HUD
+- All on-screen buttons now show PNG icons instead of words: fire, aim, jump, reload, swap, lean left/right, pause, grenade, smoke, inspect, crouch, walk, emote, shop, switch teammate.
+- One style for every button: same ring, same white icon, same drop shadow. Sizes: normal 58 px, fire 80 px, top row 46 px.
+- Weapon slots and the ammo panel show a weapon-class PNG (pistol, SMG, rifle, shotgun, sniper, LMG, rail, knife) plus the Evo icon when an Evo skin is equipped. Cash shows a coin icon.
+- Grenade and smoke show only a count badge (number).
+- Accessibility: each button keeps an aria-label and tooltip, but no visible text.
+- Key hint chips (1, Ctrl, G...) are still shown above buttons when enabled; turn them off in Settings or press H.
+- Icons are in assets/hud/. A preview sheet is in docs/images/hud-icons.png.
+- Checks: JavaScript syntax, HTML structure, all icon files exist. Not tested in a browser or on a phone.

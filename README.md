@@ -18,10 +18,12 @@ A tactical 3D shooter that runs in your browser and on Android through a WebView
 - **Ranked mode** - 5 vs 5 rounds against bots that get faster and more accurate at every tier.
 - **More modes** - Team Rounds, Team Deathmatch, Survival waves, Sniper War, Dagger Duel, and 1v1 Duel.
 - **16 maps** - including four dedicated city maps: City Street, Neon Downtown, Harbor District, and Old Quarter.
-- **Third-person or first-person camera**, round touch buttons, weapon slot bar, and a health bar.
+- **Third-person or first-person camera** with image-only HUD: every round button, weapon slot, and ammo panel uses PNG icons in one consistent style, with no text labels.
 - **Image icons only** - ranks, Evo Guns, modes, and currency use icon images, not emoji.
 - **Customization** - characters, outfits, weapon skins, evolving weapons, and emotes bought in the store.
 - **Lucky Royale** spin rewards and daily events.
+- **Smoother characters** - eased joint movement, breathing and weight shift, and flowing ponytail and long-hair physics.
+- **Cinematic look** - saturated colors, higher contrast, and a soft vignette (Graphics > Color look).
 - **Graphics menu** - quality preset, render scale, shadow quality, soft shadows, city light reflections, rain, color look, FPS limit, and adaptive performance.
 - **Audio** - weapon sounds, surface-based footsteps, and room echo.
 - **Friends and party** - add friends by UID, invite them to a party, and chat (requires Firebase setup).
@@ -107,6 +109,7 @@ js/i18n.js              Legacy translation helper (English only)
 js/firebase-config.js   Firebase config and live settings
 js/friends.js           Friends, party invites, and chat
 assets/                 Icons, social card, mode art, and audio
+assets/hud/             PNG icons for HUD buttons and weapon classes
 assets/icons/           SVG icons for ranks, Evo Guns, modes, and currency
 about.html              Team and trust information
 privacy.html            Privacy notes

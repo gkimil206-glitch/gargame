@@ -253,3 +253,23 @@ body.keyhints #fg-slots .slot small{background:#ffc400;color:#180a00;display:inl
 .card h3 .ico{width:1.4em;height:1.4em}
 #fg-slots .slot b .ico{width:1.1em;height:1.1em}
 #rotate i{font-size:0}
+
+/* cinematic look: soft vignette over the game canvas */
+body.vig #c{box-shadow:inset 0 0 160px 30px rgba(0,0,20,.42)}
+body.vig::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(5,8,30,.38) 100%)}
+
+/* image-only HUD buttons: same ring, same icon style */
+#touch button.hb{display:flex;align-items:center;justify-content:center;width:58px;height:58px;font-size:0;line-height:0;padding:0;border-radius:50%;background:rgba(14,22,34,.38);border:2px solid rgba(255,255,255,.82);color:#fff}
+#touch button.hb.hb-big{width:80px;height:80px;background:rgba(255,70,50,.28);border-color:#ff9a90}
+#touch button.hb.hb-top{width:46px;height:46px}
+#touch button.hb.hb-wide{width:90px;height:44px;border-radius:22px}
+#touch button.hb:active,#touch button.hb.on{background:rgba(255,255,255,.34)}
+#touch button.hb.on{border-color:#ffc400}
+img.hi{width:58%;height:58%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+#touch button.hb-big img.hi{width:62%;height:62%}
+#touch button.hb-wide img.hi{width:46%;height:92%}
+#touch button .cnt{position:absolute;right:-3px;bottom:-3px;min-width:19px;padding:0 4px;border:1px solid #ffc400;border-radius:10px;background:#0b0f18;color:#ffdc65;font:700 11px/17px 'Chakra Petch',sans-serif;text-align:center}
+#fg-slots .slot b{display:flex;align-items:center;justify-content:center;gap:3px;height:28px}
+#fg-slots .slot img.wic,#ammo small img.wic{width:46px;height:24px;object-fit:contain;filter:none;display:inline-block;vertical-align:middle}
+#fg-slots .slot img.ico.sm,#ammo small img.ico.sm{width:16px;height:16px}
+#ammo small{display:flex;align-items:center;justify-content:flex-end;gap:5px}

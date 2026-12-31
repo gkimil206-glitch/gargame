@@ -1,0 +1,9 @@
+FIX: Firebase: Error (auth/admin-restricted-operation)
+Cause: Anonymous sign-in is not enabled in the Firebase project (app-vortex). This is a Firebase console setting, not a game bug.
+Do this once:
+1. Firebase Console > Build > Authentication > Get started (if needed).
+2. Sign-in method > Anonymous > Enable > Save.
+3. Authentication > Settings > Authorized domains > add firegamecd.vercel.app.
+4. Realtime Database > Rules > merge the "social" rules from social.rules.example.json > Publish.
+5. Open the game > Friends > Retry.
+The Friends page now explains these steps and has a Retry button.
