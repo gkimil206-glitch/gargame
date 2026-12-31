@@ -14,6 +14,8 @@ class V3{
  length(){return Math.sqrt(this.x*this.x+this.y*this.y+this.z*this.z)}
  divideScalar(s){this.x/=s;this.y/=s;this.z/=s;return this}
  normalize(){return this.divideScalar(this.length()||1)}
+ lerp(v,f){this.x+=(v.x-this.x)*f;this.y+=(v.y-this.y)*f;this.z+=(v.z-this.z)*f;return this}
+ multiplyScalar(s){this.x*=s;this.y*=s;this.z*=s;return this}
  distanceToSquared(v){var a=this.x-v.x,b=this.y-v.y,c=this.z-v.z;return a*a+b*b+c*c}
  distanceTo(v){return Math.sqrt(this.distanceToSquared(v))}
  setY(y){this.y=y;return this}
@@ -2233,7 +2235,7 @@ function show(t,keep){
   Object.keys(WEAPONS).forEach(function(id){var w=WEAPONS[id],own=S.own.indexOf(id)>=0,side=id==='p9'||id==='knife';
    var bars=[['Damage',w.dmg*(w.pel||1)/150],['Kecepatan',.075/w.rate],['Akurasi',1-w.spread/.08]].map(function(b){return '<small>'+b[0]+'</small><div class="bar"><i style="width:'+Math.round(clamp(b[1],.05,1)*100)+'%"></i></div>'}).join('');
    g.appendChild(card(w.n,w.t+(w.mag?' · '+w.mag+' rounds':''),img(pic('gun',id))+bars+'<small>Skin: '+evoIcon(skinOf(id))+SKINS[skinOf(id)][0]+'</small>',
-    btn(side?'Selalu dibawa':S.primary===id?'Equipped':own?'Equip':w.price<0?'From Lucky Royale':'Buy '+w.price+' coins',function(){if(!own){if(!pay('coin',w.price))return;S.own.push(id)}S.primary=id;redraw()},side||S.primary===id||(!own&&w.price<0))));var cd=g.lastChild;cd.appendChild(btn('Choose skin',function(){skinTab=id;show('shop');var pgx=$('page');pgx.scrollTop=0}))});
+    btn(side?'Always carried':S.primary===id?'Equipped':own?'Equip':w.price<0?'From Lucky Royale':'Buy '+w.price+' coins',function(){if(!own){if(!pay('coin',w.price))return;S.own.push(id)}S.primary=id;redraw()},side||S.primary===id||(!own&&w.price<0))));var cd=g.lastChild;cd.appendChild(btn('Choose skin',function(){skinTab=id;show('shop');var pgx=$('page');pgx.scrollTop=0}))});
   pg.appendChild(g);
  }
  if(t==='royale'){

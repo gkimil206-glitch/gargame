@@ -1,0 +1,5 @@
+FIX: "Failed to load. Try reopening in an up-to-date browser."
+Cause: the new smoothing code (lobby and match characters) called Vector3.lerp and Vector3.multiplyScalar, which the custom engine did not have. The script crashed at startup, so the loading screen never got the ready signal.
+Fix: added lerp() and multiplyScalar() to the engine's V3 class.
+Also translated "Selalu dibawa" to "Always carried".
+Testing: the game script was run in a Node harness with a fake DOM and fake WebGL. It now starts (ready flag set), runs 30 lobby frames, opens every lobby tab, starts all 11 modes on several maps and runs 120+ frames each, ends a match, renders the leaderboard with a stub service, and tests ponytail/long hair. The royale and weapons tabs fail only in the fake DOM (they need real DOM methods). This is not a replacement for a real browser and GPU test.
