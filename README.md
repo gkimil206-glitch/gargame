@@ -26,6 +26,7 @@ A tactical 3D shooter that runs in your browser and on Android through a WebView
 - **Cinematic look** - saturated colors, higher contrast, and a soft vignette (Graphics > Color look).
 - **Graphics menu** - quality preset, render scale, shadow quality, soft shadows, city light reflections, rain, color look, FPS limit, and adaptive performance.
 - **Audio** - weapon sounds, surface-based footsteps, and room echo.
+- **Leaderboards** - online top 50 for Rank, Battle Royale (BR), CS (Team Rounds), Coins, and Diamonds. Needs the Friends service (Firebase).
 - **Friends and party** - add friends by UID, invite them to a party, and chat (requires Firebase setup).
 - **Auto fullscreen and landscape** on the first tap, plus an installable web app manifest.
 
@@ -84,6 +85,7 @@ Battle Royale is available on city maps only. Opponents are bots; online multipl
 | Jump | Space | Jump button |
 | Crouch | Ctrl or Z | Crouch button |
 | Walk slowly | Shift | Walk button |
+| Sprint (toggle) | X | Sprint button |
 | Reload | R | Reload button |
 | Switch weapon | 1 2 3 or mouse wheel | Swap button |
 | Lean | Q / E | Lean buttons |
@@ -107,7 +109,7 @@ js/boot.js              Loading screen
 js/game.js              Engine, game logic, UI
 js/i18n.js              Legacy translation helper (English only)
 js/firebase-config.js   Firebase config and live settings
-js/friends.js           Friends, party invites, and chat
+js/friends.js           Friends, party invites, chat, and leaderboard
 assets/                 Icons, social card, mode art, and audio
 assets/hud/             PNG icons for HUD buttons and weapon classes
 assets/icons/           SVG icons for ranks, Evo Guns, modes, and currency
@@ -140,6 +142,10 @@ Then open http://localhost:8080.
 ## Deploy
 
 The project is static. Push to GitHub and connect the repository to Vercel; every push to `main` deploys automatically.
+
+## Leaderboard note
+
+Leaderboard values are sent by the game running in the player's browser, so a determined player can fake them. Treat the leaderboard as casual fun, not as a competitive or prize system.
 
 ## Friends and chat setup
 

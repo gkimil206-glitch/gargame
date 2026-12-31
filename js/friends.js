@@ -12,7 +12,7 @@ function watchRoom(id){
 }
 async function createRoom(){if(roomId)throw Error('Leave your current party first.');const data={host:user.uid,epoch:Date.now(),members:{[user.uid]:{ready:false}}};await api.set(path('rooms/'+user.uid),data);watchRoom(user.uid)}
 async function invitePeer(peer){if(!roomId){await createRoom()}if(roomId!==user.uid)throw Error('Only the party leader can invite.');const snapshot=await api.get(path('rooms/'+roomId));const current=snapshot.val();if(!current)throw Error('The party is already closed.');if(Object.keys(current.members||{}).length>=4)throw Error('Party is full (maximum 4 players).');if(current.members?.[peer])throw Error('That player is already in the party.');await api.set(path('invites/'+peer+'/'+user.uid),{epoch:current.epoch,status:'pending',expires:Date.now()+300000});error='Invite sent. It is valid for 5 minutes.';paint()}
-async function acceptInvite(host,inv){if(roomId)throw Error('Leave your current party before accepting an invite.');if(inv.expires<=Date.now())throw Error('The invite has expired.');await api.set(path('rooms/'+host+'/members/'+user.uid),{ready:false});watchRoom(host);await api.update(path('invites/'+user.uid+'/'+host),{status:'accepted'})}
+async function acceptInvite(host,inv){if(roomId)throw Error('Leave your current party before accepting an invite.');if(inv.expires<=Date.now())throw Error('The invite has expired.');const rs=await api.get(path('rooms/'+host));if(!rs.exists())throw Error('The party is already closed.');if(Object.keys(rs.val().members||{}).length>=4)throw Error('Party is full (maximum 4 players).');await api.set(path('rooms/'+host+'/members/'+user.uid),{ready:false});watchRoom(host);await api.update(path('invites/'+user.uid+'/'+host),{status:'accepted'})}
 function stopChat(){if(chatStop)chatStop();chatStop=null;chatKey=null;chatMessages=[];chatDraft='';chatError='';}
 function watchChat(){
  if(!roomId||!room?.members?.[user.uid])return;
@@ -70,6 +70,27 @@ function paint(){if(!root||!root.isConnected)return;root.replaceChildren();panel
 }
 async function refresh(){if(!user||busy)return;busy=true;try{const snap=await api.get(path('outgoing/'+user.uid));outgoing=snap.val()||{};rows=await Promise.all(Object.keys(outgoing).map(async peer=>{const r=await api.get(path('requests/'+peer+'/'+user.uid));return[peer,r.val()]}))}catch(e){error=e.message}finally{busy=false;paint()}}
 window.FGFriends={mount(e){root=e;paint();refresh()}};
+const LB_FIELDS={r:100000,b:1000000,bk:10000000,c:1000000,co:1000000000,g:1000000000};
+window.FGLB={
+ ready:()=>!!(user&&db&&api),
+ uid:()=>user?user.uid:'',
+ async publish(p){
+  if(!user)throw Error('Not connected');
+  const o={n:String(p.n||'Player').replace(/[<>]/g,'').slice(0,16)||'Player',t:Date.now()};
+  for(const [k,max] of Object.entries(LB_FIELDS))o[k]=Math.max(0,Math.min(max,Math.floor(Number(p[k])||0)));
+  await api.set(path('leaderboard/'+user.uid),o);
+ },
+ async top(field,limit){
+  if(!user||!LB_FIELDS[field])throw Error('Not connected');
+  const q=api.query(path('leaderboard'),api.orderByChild(field),api.limitToLast(Math.min(100,limit||50)));
+  const snap=await api.get(q),rows=[];
+  snap.forEach(ch=>{const v=ch.val()||{};rows.push({uid:ch.key,n:String(v.n||'Player').slice(0,16),r:v.r|0,b:v.b|0,bk:v.bk|0,c:v.c|0,co:v.co|0,g:v.g|0})});
+  const sec={b:'bk'}[field];
+  rows.sort((a,b)=>(b[field]-a[field])||(sec?b[sec]-a[sec]:0));
+  return rows;
+ }
+};
+
 const initial=document.getElementById('fg-friends');if(initial)window.FGFriends.mount(initial);
 let poll=null,fgApp=null,connecting=false;
 function friendly(e){

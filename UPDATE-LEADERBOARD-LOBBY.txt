@@ -1,0 +1,9 @@
+FIREGAME - LEADERBOARD, SMOOTHER LOBBY CHARACTER, ENGLISH FIXES
+- New Leaderboard tab: Rank, BR, CS (Team Rounds), Coin, Diamond. Top 50 per board, medals for the top 3, your own row highlighted, your position shown.
+- Stats are saved per account: BR wins/kills/plays and CS wins/kills/plays (S.lb). Your entry is published after every match and when you open the tab.
+- Online data lives at social/leaderboard/{uid} in Firebase Realtime Database. MERGE the new "leaderboard" block from social.rules.example.json into your rules and Publish. It adds the indexes (indexOn) and lets each player write only their own entry with capped numbers.
+- Without Firebase (Friends not connected) the tab explains what to enable and shows your own stats.
+- VIP/admin account is not published to the leaderboard.
+- Lobby character now idles (breathing, weight shift, head sway) with eased joints instead of a frozen pose. Antialiasing is on for all devices to reduce jagged edges (adaptive scaling still protects FPS).
+- More Indonesian UI text translated to English: character cards (Preview, Equipped, Unlock), victory/defeat, zone messages, cash, PC key hints (LMB, RMB, Space).
+- Checks: JavaScript syntax, JSON, a Node test of the leaderboard publish/sort logic (clamping, sanitising, tie-break). Not tested in a browser.

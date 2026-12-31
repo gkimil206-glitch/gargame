@@ -1,0 +1,5 @@
+FIX: Line 48/49/58 "No such method/property 'numChildren'"
+- Removed numChildren from the rooms rules. Rules now use hasChild($host) and a member-key check, so only the host can be in a new party.
+- The max-4 party limit is enforced in js/friends.js (invite and accept both check the party size).
+- All methods used in the rules were checked: child, exists, val, hasChild, hasChildren, isNumber, isString, isBoolean.
+- The rules were NOT run in the Firebase emulator. Use the Rules Playground (Rules tab > Rules Playground) or the emulator to test before relying on them.

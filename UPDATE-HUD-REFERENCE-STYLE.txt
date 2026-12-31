@@ -1,0 +1,8 @@
+FIREGAME - HUD LAYOUT AND STYLE LIKE THE REFERENCE
+- Layout follows the reference screenshot: Sprint button left-middle, big joystick bottom-left, Aim top-right, Crouch bottom-right, weapon slots and health bar bottom-centre, lean buttons top-left.
+- Style: large thin white rings with a soft glass fill, thin white line icons, no text. Same ring and same icon weight on every button.
+- New Sprint button (X on PC). Tap to toggle. Sprint is +28% speed when moving forward, and stops when you walk, aim, crouch or lean.
+- Weapon slots: rounded frames with a weapon icon and ammo, selected slot has a bright white border. Health bar is below the slots with the number above it.
+- Buttons are positioned in percent of the screen and sized with vw so the layout matches on different phones. Custom HUD positions you saved earlier are kept; use Settings > HUD reset if the old layout stays.
+- Icons were redrawn with thinner strokes (assets/hud). Preview sheet: docs/images/hud-icons.png.
+- Checks: JavaScript syntax, HTML structure, all icon files exist. Not tested on a phone.

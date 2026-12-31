@@ -45,8 +45,8 @@
       "rooms": {
         "$host": {
           ".read": "auth != null && (auth.uid === $host || data.child('members').child(auth.uid).exists() || (root.child('social/invites').child(auth.uid).child($host).child('status').val() === 'pending' && root.child('social/invites').child(auth.uid).child($host).child('expires').val() > now && root.child('social/invites').child(auth.uid).child($host).child('epoch').val() === data.child('epoch').val()))",
-          ".write": "auth != null && auth.uid === $host && (!newData.exists() || (!data.exists() && newData.child('members').numChildren() === 1))",
-          ".validate": "newData.hasChildren(['host','epoch','members']) && newData.child('host').val() === $host && newData.child('members').child($host).exists() && newData.child('members').numChildren() <= 4",
+          ".write": "auth != null && auth.uid === $host && (!newData.exists() || (!data.exists() && newData.child('members').hasChild($host)))",
+          ".validate": "newData.hasChildren(['host','epoch','members']) && newData.child('host').val() === $host && newData.child('members').hasChild($host)",
           "host": {
             ".validate": "newData.val() === $host"
           },
@@ -55,8 +55,8 @@
           },
           "members": {
             "$member": {
-              ".write": "auth != null && ((auth.uid === $host && !newData.exists() && $member !== $host) || (auth.uid === $member && $member !== $host && (!newData.exists() || data.exists() || (root.child('social/rooms').child($host).exists() && root.child('social/rooms').child($host).child('members').numChildren() < 4 && root.child('social/invites').child($member).child($host).child('status').val() === 'pending' && root.child('social/invites').child($member).child($host).child('expires').val() > now && root.child('social/invites').child($member).child($host).child('epoch').val() === root.child('social/rooms').child($host).child('epoch').val() && (root.child('social/requests').child($host).child(auth.uid).child('status').val() === 'accepted' || root.child('social/requests').child(auth.uid).child($host).child('status').val() === 'accepted')))) || (auth.uid === $host && auth.uid === $member && data.exists() && newData.exists()))",
-              ".validate": "newData.hasChildren(['ready'])",
+              ".write": "auth != null && ((auth.uid === $host && !newData.exists() && $member !== $host) || (auth.uid === $member && $member !== $host && (!newData.exists() || data.exists() || (root.child('social/rooms').child($host).exists() && root.child('social/invites').child($member).child($host).child('status').val() === 'pending' && root.child('social/invites').child($member).child($host).child('expires').val() > now && root.child('social/invites').child($member).child($host).child('epoch').val() === root.child('social/rooms').child($host).child('epoch').val() && (root.child('social/requests').child($host).child(auth.uid).child('status').val() === 'accepted' || root.child('social/requests').child(auth.uid).child($host).child('status').val() === 'accepted')))) || (auth.uid === $host && auth.uid === $member && data.exists() && newData.exists()))",
+              ".validate": "newData.hasChildren(['ready']) && ($member === $host || data.exists() || root.child('social/rooms').child($host).exists())",
               "ready": {
                 ".validate": "newData.isBoolean()"
               },
@@ -112,6 +112,47 @@
                 ".validate": false
               }
             }
+          }
+        }
+      },
+      "leaderboard": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "r",
+          "b",
+          "c",
+          "co",
+          "g"
+        ],
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n','r','b','bk','c','co','g','t'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+          },
+          "r": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000 && newData.val() % 1 === 0"
+          },
+          "b": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && newData.val() % 1 === 0"
+          },
+          "bk": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000 && newData.val() % 1 === 0"
+          },
+          "c": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && newData.val() % 1 === 0"
+          },
+          "co": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000 && newData.val() % 1 === 0"
+          },
+          "g": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000 && newData.val() % 1 === 0"
+          },
+          "t": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 60000"
+          },
+          "$other": {
+            ".validate": false
           }
         }
       }

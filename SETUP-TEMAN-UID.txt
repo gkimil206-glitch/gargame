@@ -39,3 +39,9 @@ Pembatasan 1,5 detik di antarmuka BUKAN rate limit server. Sebelum rilis luas di
 Pesan tersimpan di database meskipun ruang ditutup. Sesi ruang baru tidak membaca sesi lama. Belum ada penghapusan otomatis atau fitur laporan/blokir pesan; admin perlu kebijakan retensi/pembersihan.
 Saat anggota keluar/dikeluarkan, akses baca berikutnya ditolak; pesan yang sebelumnya diterima tidak dapat ditarik dari perangkat penerima.
 Pengujian wajib: A/B dalam ruang bertukar pesan, C nonanggota gagal baca/tulis, B dikeluarkan gagal kirim, buat ruang baru tidak melihat chat lama. Uji rules dengan Emulator.
+
+
+RULES FIX (Firebase error: No such method/property 'numChildren')
+Realtime Database rules cannot count children, so the old party size checks were removed from social.rules.example.json. The 4-player party limit is now enforced by the game (it checks the party before joining and before inviting). Only the host's own entry can exist when a party is created.
+To install: open Realtime Database > Rules, MERGE the "social" block from social.rules.example.json (including the new "leaderboard" block) and press Publish. Keep ".read": false and ".write": false at the root.
+Warning "your security rules are public": that warning only appears while unpublished/invalid rules are shown; after publishing valid rules with root read/write false it goes away.

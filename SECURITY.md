@@ -7,3 +7,5 @@ Revoke any exposed GitHub token. Do not put admin credentials or service-account
 Before releasing Friends, review Firebase Realtime Database rules in the emulator. Keep root access denied by default; check unauthenticated access, cross-account writes, and nonmembers reading party chat. Anonymous Authentication identifies a session; it does not grant admin access. Never publish unrestricted rules to troubleshoot sign-in.
 
 Browser-local coins, rank and progress are not trusted for competitive play.
+
+Leaderboard: values are written by the client, and the rules only cap ranges and let each player write their own entry. They cannot be made cheat-proof without a trusted server. Do not give real rewards for leaderboard places.

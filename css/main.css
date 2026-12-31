@@ -273,3 +273,42 @@ img.hi{width:58%;height:58%;object-fit:contain;display:block;pointer-events:none
 #fg-slots .slot img.wic,#ammo small img.wic{width:46px;height:24px;object-fit:contain;filter:none;display:inline-block;vertical-align:middle}
 #fg-slots .slot img.ico.sm,#ammo small img.ico.sm{width:16px;height:16px}
 #ammo small{display:flex;align-items:center;justify-content:flex-end;gap:5px}
+
+/* ---- reference-style HUD: big thin rings, soft glass fill, line icons ---- */
+:root{--hb:clamp(54px,8.6vw,88px)}
+#touch button.hb{width:var(--hb);height:var(--hb);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.78);box-shadow:0 0 0 1px rgba(0,0,0,.18),inset 0 0 18px rgba(255,255,255,.07);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#touch button.hb.hb-big{width:calc(var(--hb)*1.22);height:calc(var(--hb)*1.22);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.9)}
+#touch button.hb.hb-top{width:calc(var(--hb)*.58);height:calc(var(--hb)*.58);border-width:1.5px}
+#touch button.hb.hb-wide{width:calc(var(--hb)*1.5);height:calc(var(--hb)*.66)}
+#touch button.hb:active{background:rgba(255,255,255,.26)}
+#touch button.hb.on{background:rgba(255,255,255,.2);border-color:#fff}
+img.hi{width:56%;height:56%;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+#touch button.hb-big img.hi{width:58%;height:58%}
+#touch button.hb-top img.hi{width:60%;height:60%}
+#joy{width:110px;height:110px;left:12%;top:74%;bottom:auto;transform:translate(-50%,-50%) scale(1.45);border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#joy i{background:rgba(255,255,255,.38);border:1.5px solid rgba(255,255,255,.7)}
+/* weapon slots and health bar, bottom centre */
+#fg-slots{bottom:10px;gap:6px}
+#fg-slots .slotrow{gap:8px}
+#fg-slots .slot{position:relative;min-width:74px;width:clamp(64px,9vw,92px);padding:5px 6px 3px;border:1.5px solid rgba(255,255,255,.5);border-radius:12px;background:rgba(10,14,28,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#fg-slots .slot.on{border:2px solid #fff;background:rgba(255,255,255,.14)}
+#fg-slots .slot small{position:absolute;left:7px;top:2px;font-size:9px;color:#fff;background:none;padding:0;display:block}
+body.keyhints #fg-slots .slot small{background:#ffc400;color:#180a00;padding:0 4px}
+#fg-slots .slot b{height:26px}
+#fg-slots .slot span{font-size:9px;color:#e9f0ff;letter-spacing:.5px}
+#fg-slots .hpbar{position:relative;width:min(340px,56vw);height:7px;margin:12px 0 0;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);border-radius:4px;overflow:visible}
+#fg-slots .hpbar i{display:block;height:100%;background:linear-gradient(#58f06a,#1fbf43);border-radius:3px}
+#fg-slots .hpbar em{position:absolute;left:50%;right:auto;top:-14px;transform:translateX(-50%);white-space:nowrap;font:600 10px 'Chakra Petch',sans-serif;color:#fff;font-style:normal;text-shadow:0 1px 2px #000}
+
+/* leaderboard */
+.lb-tabs{flex-wrap:wrap;gap:6px;margin:8px 0}
+.lb-tabs button{display:inline-flex;align-items:center;gap:6px}
+.lb-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid #2c3d4c;border-left:4px solid #2c3d4c;background:#0e161ed9}
+.lb-row:nth-child(-n+4){border-left-color:#ffc400}
+.lb-row.me{border-color:#ffc400;background:#2a2108cc}
+.lb-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Chakra Petch',sans-serif}
+.lb-val{color:#ffdc65;font-weight:700;white-space:nowrap}
+.lb-pos{width:34px;text-align:center;color:#9fb0c0;font:700 15px 'Chakra Petch',sans-serif}
+img.lb-medal{width:34px;height:34px}
+.lb-val img.ico{width:1.1em;height:1.1em}
